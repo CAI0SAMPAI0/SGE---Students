@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ aluno.full_name }} - SGE</title>
+</head>
+<body>
+
+    <h1>Detalhes do aluno</h1>
+
+    <table border="1">
+        <tbody>
+            <tr>
+                <th>Matrícula</th>
+                <td>{{ aluno.registration_number }}</td>
+            </tr>
+            <tr>
+                <th>Nome completo</th>
+                <td>{{ aluno.full_name }}</td>
+            </tr>
+            <tr>
+                <th>Data de nascimento</th>
+                <td>{{ aluno.birth_date }}</td>
+            </tr>
+            <tr>
+                <th>E-mail</th>
+                <td>
+                    {% if aluno.email %}
+                        {{ aluno.email }}
+                    {% else %}
+                        Não informado
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Data de matrícula</th>
+                <td>{{ aluno.enrollment_date }}</td>
+            </tr>
+            <tr>
+                <th>Situação</th>
+                <td>
+                    {% if aluno.is_active %}
+                        Ativo
+                    {% else %}
+                        Inativo
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        <a href="{% url 'editar_aluno' aluno.id %}">Editar</a>
+        <a href="{% url 'excluir_aluno' aluno.id %}">Excluir</a>
+        <a href="{% url 'listar_alunos' %}">Voltar para a lista</a>
+    </p>
+
+</body>
+</html>

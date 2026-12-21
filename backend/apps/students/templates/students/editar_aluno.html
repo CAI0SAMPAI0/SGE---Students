@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar {{ aluno.full_name }} - SGE</title>
+</head>
+<body>
+
+    <h1>Editar aluno</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvar alterações</button>
+    </form>
+
+    <p>
+        <a href="{% url 'detalhar_aluno' aluno.id %}">Cancelar</a>
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Alunos - SGE</title>
+</head>
+<body>
+
+    <h1>Alunos cadastrados</h1>
+
+    <a href="{% url 'cadastrar_aluno' %}">Novo aluno</a>
+
+    {% if alunos %}
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for aluno in alunos %}
+                    <tr>
+                        <td>{{ aluno.registration_number }}</td>
+                        <td>
+                            <a href="{% url 'detalhar_aluno' aluno.id %}">
+                                {{ aluno.full_name }}
+                            </a>
+                        </td>
+                        <td>{{ aluno.email }}</td>
+                        <td>
+                            {% if aluno.is_active %}
+                                Ativo
+                            {% else %}
+                                Inativo
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+
+        <p>Nenhum aluno cadastrado.</p>
+
+    {% endif %}
+
+</body>
+</html>

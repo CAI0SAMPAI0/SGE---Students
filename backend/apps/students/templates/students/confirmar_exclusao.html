@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir {{ aluno.full_name }} - SGE</title>
+</head>
+<body>
+
+    <h1>Confirmar exclusão</h1>
+
+    <p>
+        Tem certeza que deseja excluir o aluno
+        <strong>{{ aluno.full_name }}</strong>
+        (matrícula: {{ aluno.registration_number }})?
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sim, excluir</button>
+    </form>
+
+    <p>
+        <a href="{% url 'detalhar_aluno' aluno.id %}">Cancelar</a>
+    </p>
+
+</body>
+</html>

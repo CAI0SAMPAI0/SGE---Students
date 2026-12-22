@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Matrícula - SGE</title>
+</head>
+<body>
+    <h1>Excluir Matrícula</h1>
+
+    <p>Tem certeza que deseja excluir a matrícula de <strong>{{ matricula.student }}</strong> na turma <strong>{{ matricula.classroom }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmar Exclusão</button>
+        <a href="{% url 'listar_matriculas' %}">Cancelar</a>
+    </form>
+</body>
+</html>

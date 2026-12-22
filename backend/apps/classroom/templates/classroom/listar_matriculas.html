@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Matrículas - SGE</title>
+</head>
+<body>
+    <h1>Matrículas</h1>
+    <p><a href="{% url 'cadastrar_matricula' %}">+ Nova Matrícula</a></p>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Aluno</th>
+                <th>Turma</th>
+                <th>Status</th>
+                <th>Data da Matrícula</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for matricula in matriculas %}
+                <tr>
+                    <td>{{ matricula.student }}</td>
+                    <td>{{ matricula.classroom }}</td>
+                    <td>{{ matricula.get_status_display }}</td>
+                    <td>{{ matricula.enrolled_at|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        <a href="{% url 'editar_matricula' matricula.pk %}">Editar</a> |
+                        <a href="{% url 'excluir_matricula' matricula.pk %}">Excluir</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">Nenhuma matrícula cadastrada.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

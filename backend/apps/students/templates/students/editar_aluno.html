@@ -1,22 +1,57 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Editar {{ aluno.full_name }} - SGE</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>Editar aluno</h1>
+{% block title %}Editar {{ aluno.full_name }} - SGE{% endblock %}
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Salvar alterações</button>
-    </form>
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="h3 mb-1">Editar aluno</h1>
+                <p class="text-muted mb-0">{{ aluno.full_name }}</p>
+            </div>
+            <a href="{% url 'detalhar_aluno' aluno.id %}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Voltar
+            </a>
+        </div>
 
-    <p>
-        <a href="{% url 'detalhar_aluno' aluno.id %}">Cancelar</a>
-    </p>
+        <div class="card shadow-sm sge-card">
+            <div class="card-body p-4">
+                <form method="post" class="sge-form" novalidate>
+                    {% csrf_token %}
 
-</body>
-</html>
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-flex gap-2 pt-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg me-1"></i>Salvar alterações
+                        </button>
+                        <a href="{% url 'detalhar_aluno' aluno.id %}" class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

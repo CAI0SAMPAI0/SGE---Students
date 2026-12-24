@@ -1,41 +1,71 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Lista de Matrículas - SGE</title>
-</head>
-<body>
-    <h1>Matrículas</h1>
-    <p><a href="{% url 'cadastrar_matricula' %}">+ Nova Matrícula</a></p>
+{% extends "base.html" %}
 
-    <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
-            <tr>
-                <th>Aluno</th>
-                <th>Turma</th>
-                <th>Status</th>
-                <th>Data da Matrícula</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for matricula in matriculas %}
-                <tr>
-                    <td>{{ matricula.student }}</td>
-                    <td>{{ matricula.classroom }}</td>
-                    <td>{{ matricula.get_status_display }}</td>
-                    <td>{{ matricula.enrolled_at|date:"d/m/Y H:i" }}</td>
-                    <td>
-                        <a href="{% url 'editar_matricula' matricula.pk %}">Editar</a> |
-                        <a href="{% url 'excluir_matricula' matricula.pk %}">Excluir</a>
-                    </td>
-                </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="5">Nenhuma matrícula cadastrada.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</body>
-</html>
+{% block title %}Lista de Matrículas - SGE{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Matrículas</h1>
+        <p class="text-muted mb-0">Acompanhe as matrículas de alunos nas turmas.</p>
+    </div>
+    <a href="{% url 'cadastrar_matricula' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Nova Matrícula
+    </a>
+</div>
+
+<div class="card shadow-sm sge-card">
+    <div class="card-body p-0">
+        {% if matriculas %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Aluno</th>
+                            <th>Turma</th>
+                            <th>Status</th>
+                            <th>Data da Matrícula</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for matricula in matriculas %}
+                            <tr>
+                                <td class="fw-medium">{{ matricula.student }}</td>
+                                <td>{{ matricula.classroom }}</td>
+                                <td>
+                                    {% if matricula.status == "active" %}
+                                        <span class="badge text-bg-success">{{ matricula.get_status_display }}</span>
+                                    {% elif matricula.status == "completed" %}
+                                        <span class="badge text-bg-primary">{{ matricula.get_status_display }}</span>
+                                    {% else %}
+                                        <span class="badge text-bg-secondary">{{ matricula.get_status_display }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-muted">{{ matricula.enrolled_at|date:"d/m/Y H:i" }}</td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{% url 'editar_matricula' matricula.pk %}" class="btn btn-outline-primary" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="{% url 'excluir_matricula' matricula.pk %}" class="btn btn-outline-danger" title="Excluir">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 px-3">
+                <i class="bi bi-journal-bookmark display-6 text-muted"></i>
+                <p class="text-muted mt-3 mb-3">Nenhuma matrícula cadastrada.</p>
+                <a href="{% url 'cadastrar_matricula' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Cadastrar primeira matrícula
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

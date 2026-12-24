@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{{ professor.full_name }} - SGE{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+                <h1 class="h3 mb-1">Detalhes do professor</h1>
+                <p class="text-muted mb-0">{{ professor.full_name }}</p>
+            </div>
+            <a href="{% url 'listar_professores' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Voltar para a lista
+            </a>
+        </div>
+
+        <div class="card shadow-sm sge-card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered sge-detail-table mb-0">
+                        <tbody>
+                            <tr>
+                                <th>Matrícula</th>
+                                <td>{{ professor.registration_number }}</td>
+                            </tr>
+                            <tr>
+                                <th>Nome completo</th>
+                                <td>{{ professor.full_name }}</td>
+                            </tr>
+                            <tr>
+                                <th>Data de nascimento</th>
+                                <td>{{ professor.birth_date|date:"d/m/Y" }}</td>
+                            </tr>
+                            <tr>
+                                <th>E-mail</th>
+                                <td>
+                                    {% if professor.email %}
+                                        {{ professor.email }}
+                                    {% else %}
+                                        <span class="text-muted">Não informado</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Data de admissão</th>
+                                <td>{{ professor.admission_date|date:"d/m/Y" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Especialidades</th>
+                                <td>
+                                    {% for specialty in professor.specialties.all %}
+                                        <span class="badge text-bg-light border me-1">{{ specialty.name }}</span>
+                                    {% empty %}
+                                        <span class="text-muted">Nenhuma informada</span>
+                                    {% endfor %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Situação</th>
+                                <td>
+                                    {% if professor.is_active %}
+                                        <span class="badge text-bg-success">Ativo</span>
+                                    {% else %}
+                                        <span class="badge text-bg-secondary">Inativo</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex flex-wrap gap-2 py-3">
+                <a href="{% url 'editar_professores' professor.id %}" class="btn btn-primary">
+                    <i class="bi bi-pencil me-1"></i>Editar
+                </a>
+                <a href="{% url 'excluir_professores' professor.id %}" class="btn btn-outline-danger">
+                    <i class="bi bi-trash me-1"></i>Excluir
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

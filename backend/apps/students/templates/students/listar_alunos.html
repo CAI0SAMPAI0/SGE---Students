@@ -1,59 +1,82 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Alunos - SGE</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>Alunos cadastrados</h1>
+{% block title %}Alunos - SGE{% endblock %}
 
-    <a href="{% url 'cadastrar_aluno' %}">Novo aluno</a>
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Alunos cadastrados</h1>
+        <p class="text-muted mb-0">Consulte e gerencie os alunos da instituição.</p>
+    </div>
+    <a href="{% url 'cadastrar_aluno' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Novo aluno
+    </a>
+</div>
 
-    {% if alunos %}
-
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Matrícula</th>
-                    <th>Nome</th>
-                    <th>E-mail</th>
-                    <th>Situação</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for aluno in alunos %}
-                    <tr>
-                        <td>{{ aluno.registration_number }}</td>
-                        <td>
-                            <a href="{% url 'detalhar_aluno' aluno.id %}">
-                                {{ aluno.full_name }}
-                            </a>
-                        </td>
-                        <td>{{ aluno.email }}</td>
-                        <td>
-                            {% if aluno.is_active %}
-                                Ativo
-                            {% else %}
-                                Inativo
-                            {% endif %}
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-    {% else %}
-
-        <p>Nenhum aluno cadastrado.</p>
-
-    {% endif %}
-
-    <form method="post" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Sair</button>
-    </form>
-
-</body>
-</html>
+<div class="card shadow-sm sge-card">
+    <div class="card-body p-0">
+        {% if alunos %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Matrícula</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Situação</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for aluno in alunos %}
+                            <tr>
+                                <td class="text-muted fw-medium">{{ aluno.registration_number }}</td>
+                                <td>
+                                    <a href="{% url 'detalhar_aluno' aluno.id %}" class="fw-semibold text-decoration-none">
+                                        {{ aluno.full_name }}
+                                    </a>
+                                </td>
+                                <td>
+                                    {% if aluno.email %}
+                                        {{ aluno.email }}
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if aluno.is_active %}
+                                        <span class="badge text-bg-success">Ativo</span>
+                                    {% else %}
+                                        <span class="badge text-bg-secondary">Inativo</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{% url 'detalhar_aluno' aluno.id %}" class="btn btn-outline-secondary" title="Detalhes">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{% url 'editar_aluno' aluno.id %}" class="btn btn-outline-primary" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="{% url 'excluir_aluno' aluno.id %}" class="btn btn-outline-danger" title="Excluir">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 px-3">
+                <i class="bi bi-people display-6 text-muted"></i>
+                <p class="text-muted mt-3 mb-3">Nenhum aluno cadastrado.</p>
+                <a href="{% url 'cadastrar_aluno' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Cadastrar primeiro aluno
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -17,12 +17,20 @@ class ProfessoresListView(LoginRequiredMixin, AdminOrSecretaryRequiredMixin, Lis
     model = Teacher
     template_name = "teachers/listar_professores.html"
     context_object_name = "professores"
-    
+
     def get_queryset(self):
-        return super().get_queryset().filter(is_active=True).order_by("full_name").prefetch_related("specialties")
+        return (
+            super()
+            .get_queryset()
+            .filter(is_active=True)
+            .order_by("full_name")
+            .prefetch_related("specialties")
+        )
 
 
-class ProfessoresDetailView(LoginRequiredMixin, AdminOrSecretaryRequiredMixin, DetailView):
+class ProfessoresDetailView(
+    LoginRequiredMixin, AdminOrSecretaryRequiredMixin, DetailView
+):
     model = Teacher
     template_name = "teachers/detalhar_professor.html"
     context_object_name = "professor"
@@ -31,14 +39,18 @@ class ProfessoresDetailView(LoginRequiredMixin, AdminOrSecretaryRequiredMixin, D
         return super().get_queryset().prefetch_related("specialties")
 
 
-class ProfessoresCreateView(LoginRequiredMixin, AdminOrSecretaryRequiredMixin, CreateView):
+class ProfessoresCreateView(
+    LoginRequiredMixin, AdminOrSecretaryRequiredMixin, CreateView
+):
     model = Teacher
     form_class = TeacherForm
     template_name = "teachers/cadastrar_professor.html"
     success_url = reverse_lazy("listar_professores")
 
 
-class ProfessoresUpdateView(LoginRequiredMixin, AdminOrSecretaryRequiredMixin, UpdateView):
+class ProfessoresUpdateView(
+    LoginRequiredMixin, AdminOrSecretaryRequiredMixin, UpdateView
+):
     model = Teacher
     form_class = TeacherForm
     template_name = "teachers/editar_professor.html"
@@ -46,7 +58,9 @@ class ProfessoresUpdateView(LoginRequiredMixin, AdminOrSecretaryRequiredMixin, U
     success_url = reverse_lazy("listar_professores")
 
 
-class ProfessoresDeleteView(LoginRequiredMixin, AdminOrSecretaryRequiredMixin, DeleteView):
+class ProfessoresDeleteView(
+    LoginRequiredMixin, AdminOrSecretaryRequiredMixin, DeleteView
+):
     model = Teacher
     template_name = "teachers/confirmar_exclusao.html"
     context_object_name = "professor"

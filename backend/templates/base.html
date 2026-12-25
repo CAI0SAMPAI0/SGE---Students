@@ -51,8 +51,23 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if '/turmas/' in request.path %}active fw-semibold{% endif %}" href="{% url 'listar_matriculas' %}">
+                            <a class="nav-link {% if '/turmas/cursos/' in request.path %}active fw-semibold{% endif %}" href="{% url 'listar_turmas' %}">
+                                <i class="bi bi-easel me-1"></i>Turmas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if '/turmas/' in request.path and '/turmas/cursos/' not in request.path %}active fw-semibold{% endif %}" href="{% url 'listar_matriculas' %}">
                                 <i class="bi bi-journal-bookmark me-1"></i>Matrículas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if '/notas/avaliacoes/' in request.path %}active fw-semibold{% endif %}" href="{% url 'listar_avaliacoes' %}">
+                                <i class="bi bi-clipboard-check me-1"></i>Avaliações
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if '/notas/' in request.path and '/notas/avaliacoes/' not in request.path %}active fw-semibold{% endif %}" href="{% url 'listar_notas' %}">
+                                <i class="bi bi-award me-1"></i>Notas
                             </a>
                         </li>
                     </ul>

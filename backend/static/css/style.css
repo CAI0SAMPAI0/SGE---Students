@@ -55,6 +55,23 @@
     padding-left: 1.25rem;
 }
 
+.sge-form .input-group>input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+    position: relative;
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+}
+
+.sge-form .input-group>input:focus {
+    z-index: 5;
+}
+
+.sge-form .input-group>input:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+
 .table th {
     font-weight: 600;
     white-space: nowrap;

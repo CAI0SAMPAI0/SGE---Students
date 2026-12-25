@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}{{ avaliacao.title }} - SGE{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+                <h1 class="h3 mb-1">Detalhes da avaliação</h1>
+                <p class="text-muted mb-0">{{ avaliacao.title }} — {{ avaliacao.classroom }}</p>
+            </div>
+            <a href="{% url 'listar_avaliacoes' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Voltar para a lista
+            </a>
+        </div>
+
+        <div class="card shadow-sm sge-card mb-4">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered sge-detail-table mb-0">
+                        <tbody>
+                            <tr>
+                                <th>Título</th>
+                                <td>{{ avaliacao.title }}</td>
+                            </tr>
+                            <tr>
+                                <th>Turma</th>
+                                <td>
+                                    <a href="{% url 'detalhar_turma' avaliacao.classroom.pk %}" class="text-decoration-none">
+                                        {{ avaliacao.classroom }}
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Data</th>
+                                <td>{{ avaliacao.date|date:"d/m/Y" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Nota máxima</th>
+                                <td>{{ avaliacao.max_score }}</td>
+                            </tr>
+                            <tr>
+                                <th>Peso</th>
+                                <td>{{ avaliacao.weight }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex flex-wrap gap-2 py-3">
+                <a href="{% url 'editar_avaliacao' avaliacao.pk %}" class="btn btn-primary">
+                    <i class="bi bi-pencil me-1"></i>Editar
+                </a>
+                <a href="{% url 'excluir_avaliacao' avaliacao.pk %}" class="btn btn-outline-danger">
+                    <i class="bi bi-trash me-1"></i>Excluir
+                </a>
+                <a href="{% url 'cadastrar_nota' %}" class="btn btn-outline-success ms-auto">
+                    <i class="bi bi-plus-lg me-1"></i>Lançar nota
+                </a>
+            </div>
+        </div>
+
+        <div class="card shadow-sm sge-card">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0">Notas lançadas</h2>
+                <span class="badge text-bg-secondary">{{ avaliacao.grades.all|length }}</span>
+            </div>
+            <div class="card-body p-0">
+                {% if avaliacao.grades.all %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Aluno</th>
+                                    <th>Nota</th>
+                                    <th>Atualizado em</th>
+                                    <th class="text-end">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for nota in avaliacao.grades.all %}
+                                    <tr>
+                                        <td class="fw-medium">{{ nota.enrollment.student }}</td>
+                                        <td>
+                                            <span class="badge text-bg-primary fs-6">{{ nota.score }}</span>
+                                            <span class="text-muted small">/ {{ avaliacao.max_score }}</span>
+                                        </td>
+                                        <td class="text-muted small">{{ nota.updated_at|date:"d/m/Y H:i" }}</td>
+                                        <td class="text-end">
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a href="{% url 'editar_nota' nota.pk %}" class="btn btn-outline-primary" title="Editar">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a href="{% url 'excluir_nota' nota.pk %}" class="btn btn-outline-danger" title="Excluir">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4 text-muted">
+                        Nenhuma nota lançada para esta avaliação.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

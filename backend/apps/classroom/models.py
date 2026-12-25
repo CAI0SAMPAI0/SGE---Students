@@ -1,9 +1,14 @@
-from django.db import models
-from apps.students.models import Student
 from django.core.exceptions import ValidationError
+from django.db import models
 
 
 class Classroom(models.Model):
+    teachers = models.ManyToManyField(
+        "teachers.Teacher",
+        blank=True,
+        related_name="classrooms",
+        verbose_name="Professores",
+    )
     name = models.CharField(max_length=255)
     code = models.CharField(max_length=20, unique=True)
     max_students = models.PositiveIntegerField()

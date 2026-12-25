@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Turmas - SGE{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Turmas cadastradas</h1>
+        <p class="text-muted mb-0">Gerencie as turmas, professores responsáveis e limite de vagas.</p>
+    </div>
+    <a href="{% url 'cadastrar_turma' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Nova turma
+    </a>
+</div>
+
+<div class="card shadow-sm sge-card">
+    <div class="card-body p-0">
+        {% if turmas %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Código</th>
+                            <th>Nome</th>
+                            <th>Professores</th>
+                            <th>Vagas</th>
+                            <th>Período</th>
+                            <th>Situação</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for turma in turmas %}
+                            <tr>
+                                <td class="text-muted fw-medium">{{ turma.code }}</td>
+                                <td>
+                                    <a href="{% url 'detalhar_turma' turma.pk %}" class="fw-semibold text-decoration-none">
+                                        {{ turma.name }}
+                                    </a>
+                                </td>
+                                <td>
+                                    {% for professor in turma.teachers.all %}
+                                        <span class="badge text-bg-light border">{{ professor.full_name }}</span>
+                                    {% empty %}
+                                        <span class="text-muted small">Nenhum atribuído</span>
+                                    {% endfor %}
+                                </td>
+                                <td>{{ turma.max_students }}</td>
+                                <td class="text-muted small">
+                                    {% if turma.start_date %}
+                                        {{ turma.start_date|date:"d/m/Y" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                    {% if turma.end_date %}
+                                        até {{ turma.end_date|date:"d/m/Y" }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if turma.is_active %}
+                                        <span class="badge text-bg-success">Ativa</span>
+                                    {% else %}
+                                        <span class="badge text-bg-secondary">Inativa</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{% url 'detalhar_turma' turma.pk %}" class="btn btn-outline-secondary" title="Detalhes">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{% url 'editar_turma' turma.pk %}" class="btn btn-outline-primary" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="{% url 'excluir_turma' turma.pk %}" class="btn btn-outline-danger" title="Excluir">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 px-3">
+                <i class="bi bi-easel display-6 text-muted"></i>
+                <p class="text-muted mt-3 mb-3">Nenhuma turma cadastrada.</p>
+                <a href="{% url 'cadastrar_turma' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Cadastrar primeira turma
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

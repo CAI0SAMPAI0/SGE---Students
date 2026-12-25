@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Avaliações - SGE{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Avaliações cadastradas</h1>
+        <p class="text-muted mb-0">Gerencie provas, trabalhos e pesos por turma.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'listar_notas' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-award me-1"></i>Ver notas
+        </a>
+        <a href="{% url 'cadastrar_avaliacao' %}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Nova avaliação
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm sge-card">
+    <div class="card-body p-0">
+        {% if avaliacoes %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Título</th>
+                            <th>Turma</th>
+                            <th>Data</th>
+                            <th>Nota máxima</th>
+                            <th>Peso</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for avaliacao in avaliacoes %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'detalhar_avaliacao' avaliacao.pk %}" class="fw-semibold text-decoration-none">
+                                        {{ avaliacao.title }}
+                                    </a>
+                                </td>
+                                <td>{{ avaliacao.classroom }}</td>
+                                <td class="text-muted">{{ avaliacao.date|date:"d/m/Y" }}</td>
+                                <td><span class="badge text-bg-light border">{{ avaliacao.max_score }}</span></td>
+                                <td>{{ avaliacao.weight }}</td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{% url 'detalhar_avaliacao' avaliacao.pk %}" class="btn btn-outline-secondary" title="Detalhes">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{% url 'editar_avaliacao' avaliacao.pk %}" class="btn btn-outline-primary" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="{% url 'excluir_avaliacao' avaliacao.pk %}" class="btn btn-outline-danger" title="Excluir">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 px-3">
+                <i class="bi bi-clipboard-check display-6 text-muted"></i>
+                <p class="text-muted mt-3 mb-3">Nenhuma avaliação cadastrada.</p>
+                <a href="{% url 'cadastrar_avaliacao' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Cadastrar primeira avaliação
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

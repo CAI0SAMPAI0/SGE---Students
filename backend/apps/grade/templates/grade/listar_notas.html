@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Notas - SGE{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Notas lançadas</h1>
+        <p class="text-muted mb-0">Acompanhe o desempenho dos alunos nas avaliações.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'listar_avaliacoes' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-clipboard-check me-1"></i>Ver avaliações
+        </a>
+        <a href="{% url 'cadastrar_nota' %}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Lançar nota
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm sge-card">
+    <div class="card-body p-0">
+        {% if notas %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Aluno</th>
+                            <th>Turma</th>
+                            <th>Avaliação</th>
+                            <th>Nota</th>
+                            <th>Atualizado em</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for nota in notas %}
+                            <tr>
+                                <td class="fw-medium">{{ nota.enrollment.student }}</td>
+                                <td>{{ nota.assessment.classroom }}</td>
+                                <td>
+                                    <a href="{% url 'detalhar_avaliacao' nota.assessment.pk %}" class="text-decoration-none">
+                                        {{ nota.assessment.title }}
+                                    </a>
+                                </td>
+                                <td>
+                                    <span class="badge text-bg-primary">{{ nota.score }}</span>
+                                    <span class="text-muted small">/ {{ nota.assessment.max_score }}</span>
+                                </td>
+                                <td class="text-muted small">{{ nota.updated_at|date:"d/m/Y H:i" }}</td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{% url 'editar_nota' nota.pk %}" class="btn btn-outline-primary" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="{% url 'excluir_nota' nota.pk %}" class="btn btn-outline-danger" title="Excluir">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 px-3">
+                <i class="bi bi-award display-6 text-muted"></i>
+                <p class="text-muted mt-3 mb-3">Nenhuma nota lançada.</p>
+                <a href="{% url 'cadastrar_nota' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Lançar primeira nota
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -29,7 +29,18 @@
                     {% for field in form %}
                         <div class="mb-3">
                             {{ field.label_tag }}
-                            {{ field }}
+
+                            {% if field.field.widget.input_type == 'password' %}
+                                <div class="input-group">
+                                    {{ field }}
+                                    <button class="btn btn-outline-secondary toggle-password" type="button" tabindex="-1" aria-label="Mostrar senha">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            {% else %}
+                                {{ field }}
+                            {% endif %}
+
                             {% for error in field.errors %}
                                 <div class="text-danger small mt-1">{{ error }}</div>
                             {% endfor %}
@@ -50,4 +61,52 @@
         </div>
     </div>
 </div>
+
+<script>
+    // 1. Garante a classe form-control do Bootstrap nos inputs do Django
+    document.querySelectorAll('.sge-form input').forEach(input => {
+        if (input.type !== 'checkbox' && input.type !== 'radio') {
+            input.classList.add('form-control');
+        }
+    });
+
+    // 2. Faz o botão do olho alternar a senha
+    document.querySelectorAll('.toggle-password').forEach(button => {
+        button.addEventListener('click', function () {
+            const input = this.previousElementSibling;
+            const icon = this.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        });
+    });
+</script>
+
+<style>
+    .sge-form .input-group {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .sge-form .input-group > input {
+        width: 1% !important;
+        flex: 1 1 auto !important;
+        border-top-right-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+
+    .sge-form .input-group > .btn {
+        border-top-left-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+    }
+</style>
+
+
 {% endblock %}

@@ -61,10 +61,7 @@ class ClassroomListView(LoginRequiredMixin, AdminOrSecretaryRequiredMixin, ListV
 
     def get_queryset(self):
         return (
-            super()
-            .get_queryset()
-            .prefetch_related("teachers")
-            .order_by("-created_at")
+            super().get_queryset().prefetch_related("teachers").order_by("-created_at")
         )
 
 
@@ -75,9 +72,7 @@ class ClassroomDetailView(LoginRequiredMixin, DetailView):
 
     def get_queryset(self):
         return (
-            super()
-            .get_queryset()
-            .prefetch_related("teachers", "enrollments__student")
+            super().get_queryset().prefetch_related("teachers", "enrollments__student")
         )
 
     def get_context_data(self, **kwargs):

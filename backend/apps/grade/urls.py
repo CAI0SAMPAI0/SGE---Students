@@ -19,8 +19,22 @@ urlpatterns = [
     path("<int:pk>/excluir/", GradeDeleteView.as_view(), name="excluir_nota"),
     # Rotas de Avaliações
     path("avaliacoes/", AssessmentListView.as_view(), name="listar_avaliacoes"),
-    path("avaliacoes/nova/", AssessmentCreateView.as_view(), name="cadastrar_avaliacao"),
-    path("avaliacoes/<int:pk>/", AssessmentDetailView.as_view(), name="detalhar_avaliacao"),
-    path("avaliacoes/<int:pk>/editar/", AssessmentUpdateView.as_view(), name="editar_avaliacao"),
-    path("avaliacoes/<int:pk>/excluir/", AssessmentDeleteView.as_view(), name="excluir_avaliacao"),
+    path(
+        "avaliacoes/nova/", AssessmentCreateView.as_view(), name="cadastrar_avaliacao"
+    ),
+    path(
+        "avaliacoes/<int:pk>/",
+        AssessmentDetailView.as_view(),
+        name="detalhar_avaliacao",
+    ),
+    path(
+        "avaliacoes/<int:pk>/editar/",
+        AssessmentUpdateView.as_view(),
+        name="editar_avaliacao",
+    ),
+    path(
+        "avaliacoes/<int:pk>/excluir/",
+        AssessmentDeleteView.as_view(),
+        name="excluir_avaliacao",
+    ),
 ]

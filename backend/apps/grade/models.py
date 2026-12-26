@@ -14,9 +14,7 @@ class Assessment(models.Model):
     max_score = models.DecimalField(
         "Nota máxima", max_digits=5, decimal_places=2, default=10.00
     )
-    weight = models.DecimalField(
-        "Peso", max_digits=5, decimal_places=2, default=1.00
-    )
+    weight = models.DecimalField("Peso", max_digits=5, decimal_places=2, default=1.00)
     created_at = models.DateTimeField("Criado em", auto_now_add=True)
     updated_at = models.DateTimeField("Atualizado em", auto_now=True)
 

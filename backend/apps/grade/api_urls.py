@@ -1,9 +1,8 @@
-from django.urls import path
+from rest_framework.routers import SimpleRouter
 from .api_views import AssessmentViewSet, GradeViewSet
-from rest_framework.routers import DefaultRouter
 
-router = DefaultRouter()
-router.register("", AssessmentViewSet, basename="assessment")
-router.register("", GradeViewSet, basename="grade")
+router = SimpleRouter()
+router.register("assessments", AssessmentViewSet, basename="assessment")
+router.register("grades", GradeViewSet, basename="grade")
 
 urlpatterns = router.urls

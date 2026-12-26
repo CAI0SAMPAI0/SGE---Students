@@ -8,5 +8,5 @@ class MeAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        serializer = UserMeSerializer
+        serializer = UserMeSerializer(request.user)
         return Response(serializer.data)

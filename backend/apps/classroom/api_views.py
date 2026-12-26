@@ -1,12 +1,9 @@
 from django.core.cache import cache
-from rest_framework.views import APIView
+from rest_framework import viewsets
 from rest_framework.response import Response
+from apps.accounts.permissions import IsAdminOrSecretary
 from .models import Classroom, Enrollment
 from .serializers import ClassroomSerializer, EnrollmentSerializer
-from rest_framework import status
-from django.shortcuts import get_object_or_404
-from rest_framework import viewsets
-from apps.accounts.permissions import IsAdminOrSecretary
 
 
 class ClassroomViewSet(viewsets.ModelViewSet):

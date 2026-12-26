@@ -70,6 +70,11 @@
                                 <i class="bi bi-award me-1"></i>Notas
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if '/ia/' in request.path %}active fw-semibold{% endif %}" href="{% url 'ai_chat' %}">
+                                <i class="bi bi-stars me-1"></i>Assistente IA
+                            </a>
+                        </li>
                     </ul>
 
                     <div class="d-flex align-items-center gap-3">
@@ -122,10 +127,72 @@
         </div>
     </footer>
 
+    {% if user.is_authenticated and '/ia/' not in request.path %}
+        <button
+            type="button"
+            class="btn btn-primary shadow sge-ai-fab"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#sgeAiOffcanvas"
+            aria-controls="sgeAiOffcanvas"
+        >
+            <i class="bi bi-stars me-1"></i>Assistente IA
+        </button>
+
+        <div
+            class="offcanvas offcanvas-end"
+            tabindex="-1"
+            id="sgeAiOffcanvas"
+            aria-labelledby="sgeAiOffcanvasLabel"
+            data-ai-chat
+            data-endpoint="{% url 'api_ai_chat' %}"
+        >
+            <div class="offcanvas-header border-bottom">
+                <h5 class="offcanvas-title d-flex align-items-center gap-2" id="sgeAiOffcanvasLabel">
+                    <i class="bi bi-stars text-primary"></i>
+                    <span>Assistente IA</span>
+                </h5>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="{% url 'ai_chat' %}" class="btn btn-outline-secondary btn-sm" title="Abrir em tela cheia">
+                        <i class="bi bi-arrows-fullscreen"></i>
+                    </a>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+                </div>
+            </div>
+            <div class="offcanvas-body d-flex flex-column p-0">
+                <div class="sge-chat-messages sge-chat-messages-compact p-3" data-ai-messages>
+                    <div class="sge-chat-bubble sge-chat-bubble-assistant">
+                        <div class="small fw-semibold text-primary mb-1">Assistente SGE</div>
+                        <div>Pergunte sobre alunos ou notas sem sair desta página.</div>
+                    </div>
+                </div>
+                <div class="p-3 border-top bg-body-tertiary">
+                    <div class="alert alert-danger py-2 small d-none" role="alert" data-ai-error></div>
+                    <form data-ai-form class="d-flex gap-2">
+                        {% csrf_token %}
+                        <input
+                            type="text"
+                            class="form-control form-control-sm"
+                            placeholder="Pergunte ao assistente..."
+                            autocomplete="off"
+                            required
+                            data-ai-input
+                        >
+                        <button type="submit" class="btn btn-primary btn-sm" data-ai-submit title="Enviar">
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"
     ></script>
+    {% if user.is_authenticated %}
+        <script src="{% static 'js/ai_chat.js' %}"></script>
+    {% endif %}
 </body>
 </html>

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Assistente IA - SGE{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+                <h1 class="h3 mb-1">
+                    <i class="bi bi-stars text-primary me-2"></i>Assistente Pedagógico IA
+                </h1>
+                <p class="text-muted mb-0">
+                    Consulte alunos e notas em linguagem natural usando a API de IA do SGE.
+                </p>
+            </div>
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="aiPageClearBtn">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Limpar conversa
+            </button>
+        </div>
+
+        <div
+            class="card shadow-sm sge-card"
+            data-ai-chat
+            data-endpoint="{% url 'api_ai_chat' %}"
+            data-clear-btn="#aiPageClearBtn"
+        >
+            <div class="card-body p-0 d-flex flex-column">
+                <div class="sge-chat-messages p-4" data-ai-messages>
+                    <div class="sge-chat-bubble sge-chat-bubble-assistant">
+                        <div class="small fw-semibold text-primary mb-1">
+                            <i class="bi bi-stars me-1"></i>Assistente SGE
+                        </div>
+                        <div>
+                            Olá, {{ user.username }}! Posso buscar alunos pelo nome e consultar suas notas cadastradas no sistema. Como posso ajudar?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-4 pb-3 border-top pt-3 bg-body-tertiary">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary btn-sm rounded-pill"
+                            data-ai-suggestion="Busque o aluno chamado Maria e me mostre suas notas."
+                        >
+                            Buscar aluno e notas
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary btn-sm rounded-pill"
+                            data-ai-suggestion="Quais são as notas do aluno com ID 1?"
+                        >
+                            Notas do aluno ID 1
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary btn-sm rounded-pill"
+                            data-ai-suggestion="Como você pode me ajudar na gestão escolar?"
+                        >
+                            O que você pode fazer?
+                        </button>
+                    </div>
+
+                    <div class="alert alert-danger py-2 small d-none" role="alert" data-ai-error></div>
+
+                    <form data-ai-form class="d-flex gap-2">
+                        {% csrf_token %}
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Digite sua pergunta sobre alunos ou notas..."
+                            autocomplete="off"
+                            required
+                            data-ai-input
+                        >
+                        <button type="submit" class="btn btn-primary px-4" data-ai-submit>
+                            <i class="bi bi-send-fill me-1"></i>Enviar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

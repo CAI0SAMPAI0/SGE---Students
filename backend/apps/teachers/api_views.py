@@ -1,11 +1,7 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from .models import Teacher
-from .serializers import TeacherSerializer
-from rest_framework import status
-from django.shortcuts import get_object_or_404
 from rest_framework import viewsets
 from apps.accounts.permissions import IsAdminOrSecretary
+from .models import Teacher
+from .serializers import TeacherSerializer
 
 
 class TeacherViewSet(viewsets.ModelViewSet):

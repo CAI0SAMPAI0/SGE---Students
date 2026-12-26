@@ -2,6 +2,7 @@ from pathlib import Path
 import os
 import dj_database_url
 from dotenv import load_dotenv
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -32,11 +33,14 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     "corsheaders",
+    "drf_spectacular",
     "apps.accounts.apps.AccountsConfig",
     "apps.students",
     "apps.classroom",
     "apps.teachers",
     "apps.grade",
+    "apps.ai",
+    "apps.webhooks",
 ]
 
 MIDDLEWARE = [
@@ -121,11 +125,12 @@ REST_FRAMEWORK = {
         "rest_framework.filters.SearchFilter",
         "rest_framework.filters.OrderingFilter",
     ],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+    "ACCESS_TOKEN_LIFETIME": timedelta(days=7),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
 }
 
 # Internationalization
@@ -162,4 +167,11 @@ CACHES = {
         "LOCATION": "sge-cache",
         "TIMEOUT": 60 * 5,
     }
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "SGE API",
+    "DESCRIPTION": "Sistema de Gestão Escolar — API REST com DRF, JWT, cache, IA (Groq) e webhooks.",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
 }
